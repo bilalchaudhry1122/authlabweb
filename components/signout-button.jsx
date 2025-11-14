@@ -5,7 +5,7 @@ export function SignOut() {
     <form
       action={async () => {
         "use server";
-        await signOut();
+        await signOut({ redirectTo: "/" });
       }}
     >
       <button 
@@ -17,3 +17,4 @@ export function SignOut() {
     </form>
   );
 }
+

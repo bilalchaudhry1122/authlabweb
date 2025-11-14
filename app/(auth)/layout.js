@@ -1,18 +1,17 @@
-import { auth } from "@/auth";
-import { redirect } from "next/navigation";
+import { auth } from "@/auth"
+import { redirect } from "next/navigation"
 
-export default async function RootLayout({ children }) {
-
-
-  const session = await auth();
+export default async function AuthLayout({ children }) {
+  const session = await auth()
+  
   if (session) {
-    redirect("/");
+    redirect("/")
   }
 
   return (
     <div>
-      sidebar
       {children}
     </div>
-  );
+  )
 }
+

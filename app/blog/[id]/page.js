@@ -2,7 +2,7 @@ import React from 'react'
 import { auth } from "@/auth"
 import { redirect } from "next/navigation"
 
-export default async function page({ params }) {
+export default async function BlogPostPage({ params }) {
     const session = await auth()
     
     if (!session) {
@@ -36,8 +36,11 @@ export default async function page({ params }) {
 
     return (
         <div className='flex flex-col items-center justify-center min-h-screen py-6 px-4'>
-            <h2 className='text-3xl mb-4'>{post.title}</h2>
-            <p className='text-lg'>{post.body}</p>
+            <div className="max-w-3xl w-full">
+              <h2 className='text-3xl mb-4 font-bold'>{post.title}</h2>
+              <p className='text-lg text-gray-700'>{post.body}</p>
+            </div>
         </div>
     )
 }
+

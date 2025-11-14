@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { auth } from "@/auth"
 import { redirect } from "next/navigation"
 
-export default async function page() {
+export default async function BlogPage() {
   const session = await auth()
   
   if (!session) {
@@ -35,19 +35,19 @@ export default async function page() {
 
   return (
     <div className='container px-4 py-6'>
-      <h1 className='text-center text-3xl'> Blog Posts</h1>
+      <h1 className='text-center text-3xl mb-6'> Blog Posts</h1>
 
-      <div className='grid grid-cols-3 gap-5 mt-6'>
+      <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
         {
           posts.map(post => (
-            <Link href={`/blog/${post.id}`} className='border rounded-2xl p-5 w-2/3' key={post.id}>
-              <h3>{post.title}</h3>
-              <p>{post.body}</p>
+            <Link href={`/blog/${post.id}`} className='border rounded-2xl p-5 hover:shadow-lg transition-shadow' key={post.id}>
+              <h3 className='font-semibold text-lg mb-2'>{post.title}</h3>
+              <p className='text-gray-600'>{post.body}</p>
             </Link>
           ))
         }
-
       </div>
     </div>
   )
 }
+
